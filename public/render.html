@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Render worker</title><link rel="stylesheet" href="/style.css"></head><body style="margin:0;background:#000"><canvas id="render"></canvas><script type="module">
+import {drawFlyer,loadFonts} from "/src/render.js";import {normalizeProject,FORMATS} from "/src/templates.js";
+let p,assets={},canvas=document.getElementById("render");
+await loadFonts();
+window.prepareRender=async function(raw,quality,media={}){p=normalizeProject(raw);const [w,h]=FORMATS[p.format];canvas.width=Math.round(w*quality/2)*2;canvas.height=Math.round(h*quality/2)*2;assets={};for(const key of ["photo","logo"])if(media[key]){const image=new Image();image.crossOrigin="anonymous";await new Promise((ok,no)=>{image.onload=ok;image.onerror=no;image.src=media[key];});assets[key]=image;}return {width:canvas.width,height:canvas.height,duration:p.duration};};
+window.renderFrame=(seconds)=>{drawFlyer(canvas,p,seconds,assets);return canvas.toDataURL("image/png").split(",")[1];};
+</script></body></html>

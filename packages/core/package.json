@@ -8,6 +8,6 @@
   },
   "dependencies": {
     "@pve/engine": "workspace:*",
-    "lyricsync": "link:lyricsync"
+    "lyricsync": "file:../../Lyric-Sync/packages/lyricsync"
   }
 }

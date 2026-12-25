@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111115"><meta name="description" content="Create event flyers, animated promotional videos and social media graphics with Cut Lumee. Customize templates, add your event details, export and share.">
+<meta property="og:title" content="Cut Lumee — Event Flyer Maker &amp; Animated Flyer Studio">
+<meta property="og:description" content="Make professional promotional event flyers for social media, tickets and RSVPs.">
+<meta property="og:type" content="website">
+<title>Cut Lumee — Event Flyer Maker &amp; Animated Flyer Studio</title><link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar" id="topbar">
+  <a class="brand" href="/" aria-label="Cut Lumee home"><span class="mark">L<span>.</span></span><span>CUT<span class="brandpink"> LUMEE</span><small>EVENT FLYER MAKER</small></span></a>
+  <div class="top-project"><button class="iconbtn" id="newProject" title="New flyer">＋</button><button class="project-name" id="projectsButton">My flyers <span>⌄</span></button><span id="saveState" class="status-dot">Saved locally</span></div>
+  <div class="top-actions"><button class="btn secondary" id="accountButton">Account</button><button class="btn secondary sharetop" id="shareButton">Share</button><button class="btn primary" id="exportButton">Export <span>↗</span></button></div>
+</header>
+<main class="workspace" id="workspace">
+  <aside class="templates panel" id="templatePanel" aria-label="Template library">
+    <div class="panel-heading"><div><h1>Templates</h1><p>Choose a look, make it yours.</p></div><span class="count" id="templateCount">28</span></div>
+    <label class="sr" for="search">Search templates</label><input type="search" placeholder="Search templates" id="search" class="search">
+    <div class="chips" id="categories" aria-label="Template categories"></div>
+    <div class="template-grid" id="templateGrid"></div>
+  </aside>
+  <section class="stage" id="stage" aria-label="Flyer preview">
+    <div class="stage-top"><div class="stage-caption"><span class="live-dot"></span> LIVE PREVIEW</div><div class="format-group" role="group" aria-label="Aspect ratio" id="formats"><button data-format="9:16" class="active">9:16</button><button data-format="1:1">1:1</button><button data-format="16:9">16:9</button><button data-format="4:5">4:5</button></div><button class="iconbtn mobile-hide" id="fullscreen" title="Full screen">⛶</button></div>
+    <div class="canvas-area"><div id="canvasHolder" class="canvas-holder"><canvas id="preview" width="540" height="960" aria-label="Animated flyer preview"></canvas><div id="safeGuideOverlay" class="safe-guide" hidden aria-hidden="true"></div><span class="canvas-tag" id="resolution">1080 × 1920</span></div></div>
+    <div id="sceneTimeline" class="scene-timeline" aria-label="Campaign scene navigation" hidden><button type="button" data-scene="hook">Hook</button><button type="button" data-scene="details">Event details</button><button type="button" data-scene="action">Call to action</button></div><div class="transport"><button class="play" id="play" aria-label="Play animation">▶</button><span id="timeLabel" class="time">00:00</span><input id="scrub" type="range" min="0" max="15" step=".05" value="0" aria-label="Preview timeline"><span id="durationLabel" class="time">00:15</span><select id="duration" aria-label="Video duration"><option value="15">15 sec</option><option value="30">30 sec</option><option value="45">45 sec</option></select></div>
+  </section>
+  <aside class="inspector panel" id="inspector" aria-label="Flyer editing controls">
+    <div class="panel-heading"><div><h2>Customize</h2><p id="selectedLabel">After Hours</p></div></div>
+    <div class="tabs" role="tablist" aria-label="Edit options"><button data-tab="details" class="active">Details</button><button data-tab="style">Style</button><button data-tab="media">Media</button></div>
+    <div class="tab-body" data-panel="details">
+      <label>Project name<input id="name" maxlength="100" placeholder="My event flyer"></label>
+      <label>Event name<textarea id="title" rows="2" maxlength="80" placeholder="Event title"></textarea></label>
+      <label>Headline / kicker<input id="eyebrow" maxlength="70"></label>
+      <label>Event description<textarea id="description" rows="3" maxlength="160"></textarea></label>
+      <div class="fieldrow"><label>Date<input type="date" id="date"></label><label>Time<input type="time" id="time"></label></div>
+      <label>Event time zone<select id="timezone"><option value="America/New_York">Eastern (ET)</option><option value="America/Chicago">Central (CT)</option><option value="America/Denver">Mountain (MT)</option><option value="America/Los_Angeles">Pacific (PT)</option><option value="America/Phoenix">Arizona (MST)</option><option value="Pacific/Honolulu">Hawaii (HST)</option><option value="America/Anchorage">Alaska (AKT)</option><option value="UTC">UTC</option></select></label><label>Venue<input id="venue" maxlength="100" placeholder="Address or venue"></label>
+      <label>Offer / extra detail<input id="offer" maxlength="70" placeholder="Optional: Free RSVP, early bird, VIP…"></label><label>Call to action<input id="cta" maxlength="35" placeholder="Get tickets"></label>
+      <label>Ticket or RSVP link<input id="url" type="url" maxlength="600" placeholder="https://…"></label>
+      <label class="switch-row"><span>Include QR code<small>Links to your ticket / RSVP URL</small></span><input id="showQR" type="checkbox"></label>
+      <button class="btn secondary wide" id="copyAssist">Improve event copy</button><div class="helper" id="assistNote" hidden></div>
+    </div>
+    <div class="tab-body" data-panel="style" hidden>
+      <label>Video structure<select id="sequence"><option value="story">3 scenes · Hook → Details → CTA</option><option value="single">Continuous poster</option></select></label>
+      <label class="switch-row"><span>Social safe-area guide<small>Preview only, not included in exports</small></span><input id="safeGuide" type="checkbox"></label>
+      <h3>Brand colors</h3><div class="color-grid">
+        <label>Primary<input type="color" id="primary"></label><label>Secondary<input type="color" id="secondary"></label><label>Background<input type="color" id="background"></label><label>Text<input type="color" id="ink"></label>
+      </div>
+      <label>Motion style<select id="animation"><option value="pulse">Beat pulse</option><option value="float">Subtle motion</option><option value="still">Still background</option></select></label>
+      <label>Tempo <span id="bpmValue">120 BPM</span><input type="range" id="bpm" min="60" max="200" step="1"></label>
+      <div class="fieldrow"><button class="btn secondary wide" id="saveBrand">Save palette</button><button class="btn secondary wide" id="applyBrand">Use saved</button></div><button class="btn secondary wide" id="resetColors">Restore template colors</button>
+      <p class="helper">Motion follows the tempo you set or the rhythm of your uploaded audio. No music is included.</p>
+    </div>
+    <div class="tab-body" data-panel="media" hidden>
+      <label class="upload"><span class="upload-icon">＋</span><strong>Event photo</strong><small>JPG, PNG or WebP · up to 15 MB</small><input id="photoInput" type="file" accept="image/jpeg,image/png,image/webp"><span id="photoName">Choose a photo</span></label>
+      <button class="link-btn" id="clearPhoto">Remove photo</button>
+      <label>Photo opacity<input type="range" id="photoOpacity" min="0" max="1" step=".01"></label>
+      <label>Photo zoom<input type="range" id="imageZoom" min="1" max="2.5" step=".01"></label>
+      <label>Horizontal position<input type="range" id="imageX" min="0" max="1" step=".01"></label>
+      <label>Vertical position<input type="range" id="imageY" min="0" max="1" step=".01"></label>
+      <label class="upload"><span class="upload-icon">＋</span><strong>Brand logo</strong><small>JPG, PNG or WebP · up to 5 MB</small><input id="logoInput" type="file" accept="image/jpeg,image/png,image/webp"><span id="logoName">Choose a logo</span></label>
+      <button class="link-btn" id="clearLogo">Remove logo</button>
+      <label class="upload"><span class="upload-icon">♫</span><strong>Licensed audio</strong><small>MP3, WAV, AAC or OGG · up to 25 MB</small><input id="audioInput" type="file" accept="audio/*"><span id="audioName">Choose audio</span></label>
+      <button class="link-btn" id="clearAudio">Remove audio</button>
+      <label>Volume<input id="volume" type="range" min="0" max="1" step=".01"></label>
+      <label class="switch-row"><span>I have permission to use my uploads<small>Required before exporting uploaded media.</small></span><input type="checkbox" id="rights"></label>
+    </div>
+  </aside>
+</main>
+<nav id="mobileNav" class="mobile-nav" aria-label="Mobile editor navigation"><button data-mobile="templates"><b>▦</b>Templates</button><button data-mobile="details" class="active"><b>✎</b>Details</button><button data-mobile="style"><b>◈</b>Style</button><button data-mobile="media"><b>＋</b>Media</button><button id="mobileShare"><b>↗</b>Share</button></nav>
+<section class="live-page" id="livePage" hidden>
+  <a href="/" class="brand livebrand"><span class="mark">L<span>.</span></span><span>CUT<span class="brandpink"> LUMEE</span></span></a>
+  <div class="live-canvas"><canvas id="liveCanvas" width="540" height="960"></canvas></div>
+  <div class="live-info"><h1 id="liveTitle"></h1><p id="liveDetails"></p><div id="countdown" class="countdown" hidden></div><a id="liveCTA" class="btn primary wide" hidden target="_blank" rel="noopener noreferrer"></a><button id="liveCopy" class="btn secondary wide">Share event</button></div>
+</section>
+<div id="toast" class="toast" role="status" hidden></div>
+<dialog id="exportDialog"><form method="dialog" class="dialog-head"><h2>Export flyer</h2><button class="iconbtn" value="cancel" aria-label="Close">×</button></form>
+  <p class="helper">Choose the output. PNGs include all event information; video follows your selected scene structure.</p>
+  <label>Resolution<select id="exportQuality"><option value="1">Full HD</option><option value=".666667">720p</option><option value=".5">Fast preview</option></select></label>
+  <div class="export-choices"><button id="exportPNG" class="export-option"><b>PNG</b><span>Static promotional flyer</span></button><button id="exportVideo" class="export-option"><b>Video</b><span>MP4 or WebM, depending on browser</span></button><button id="exportCloud" class="export-option"><b>Cloud MP4</b><span>Requires connected account and worker</span></button><button id="exportPack" class="export-option"><b>Social pack</b><span>All 4 PNG aspect ratios in one ZIP</span></button><button id="exportJSON" class="export-option"><b>Layout</b><span>Editable JSON without media</span></button><button id="exportBackup" class="export-option"><b>Full backup</b><span>Editable project + uploaded media</span></button></div>
+  <div id="exportProgress" hidden><progress id="progressBar" max="100" value="0"></progress><p id="progressText" class="helper">Rendering…</p><button id="cancelExport" class="btn secondary wide">Cancel</button></div>
+</dialog>
+<dialog id="shareDialog"><form method="dialog" class="dialog-head"><h2>Share your event</h2><button class="iconbtn" value="cancel" aria-label="Close">×</button></form><p class="helper">A live flyer includes event details, a countdown and a ticket link.</p><button class="btn secondary wide" id="createLink">Create portable link (text & design)</button><button class="btn primary wide" id="publishFlyer">Publish / update cloud flyer</button><button class="btn secondary wide" id="showAnalytics">View campaign analytics</button><button class="link-btn" id="unpublishFlyer">Unpublish cloud flyer</button><p class="helper" id="analyticsSummary" hidden></p><p class="helper" id="shareWarning">Portable links omit uploaded media. Cloud publishing requires configuration.</p><label>Shareable URL<input id="shareLink" readonly placeholder="Create a link first"></label><div class="fieldrow"><button class="btn secondary wide" id="copyLink">Copy URL</button><button class="btn secondary wide" id="nativeShare">Share</button></div></dialog>
+<dialog id="projectsDialog"><form method="dialog" class="dialog-head"><h2>My flyers</h2><button class="iconbtn" value="cancel" aria-label="Close">×</button></form><p class="helper">Local drafts stay on this device. Sign in for cloud storage.</p><button class="btn primary wide" id="newProjectDialog">New flyer</button><div id="projectList"></div><label class="upload"><strong>Import layout or full backup</strong><small>JSON or .lumee.json, up to 64 MB</small><input id="importProject" type="file" accept=".json,application/json"></label><label class="upload"><strong>Batch-create event drafts from CSV</strong><small>Columns: title, date, time, venue, description, url</small><input id="importCSV" type="file" accept=".csv,text/csv"></label><button class="link-btn" id="csvExample">Download CSV example</button></dialog>
+<dialog id="accountDialog"><form method="dialog" class="dialog-head"><h2>Account</h2><button class="iconbtn" value="cancel" aria-label="Close">×</button></form><div id="accountOffline"><p class="helper">Local mode is ready. Configure Supabase in Vercel to enable accounts, cloud saves, public media and paid exports.</p></div><form id="authForm" hidden><label>Email<input type="email" id="email" required autocomplete="email"></label><label>Password<input type="password" id="password" required minlength="8" autocomplete="current-password"></label><button class="btn primary wide" type="submit">Sign in</button><button class="btn secondary wide" id="signup" type="button">Create account</button></form><div id="accountOnline" hidden><p id="accountEmail"></p><button class="btn primary wide" id="cloudSave">Save this project to cloud</button><button class="btn secondary wide" id="cloudProjects">Load cloud projects</button><button class="btn secondary wide" id="renderHistory">Recent cloud renders</button><button class="btn secondary wide" id="upgrade">Upgrade with Stripe</button><button class="btn secondary wide" id="billingPortal">Manage subscription</button><button class="btn secondary wide" id="signout">Sign out</button></div></dialog>
+<dialog id="renderHistoryDialog"><form method="dialog" class="dialog-head"><h2>Cloud renders</h2><button class="iconbtn" value="cancel" aria-label="Close">×</button></form><p class="helper">Refresh for current status. Finished files can be downloaded again.</p><button class="btn secondary wide" id="refreshRenders">Refresh renders</button><div id="renderHistoryList"></div></dialog>
+<script type="module" src="/src/app.js"></script>
+</body>
+</html>

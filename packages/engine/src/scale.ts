@@ -11,6 +11,3 @@ function readScale() {
 
 /** Physical pixels per logical pixel of the output (0.5, or an integer 1..4, default 1). */
 export const SCALE = readScale();
-
-/** GLSL: the place of the fragment in logical px, for a shader without `glsl/common.ts` (which has FRAG_PX). */
-export const LOGICAL_FRAG = SCALE === 1 ? 'gl_FragCoord.xy' : `(gl_FragCoord.xy / ${SCALE.toFixed(1)})`;

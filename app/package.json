@@ -4,7 +4,7 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "site:build": "bunx --bun vite build -c vite.site.config.ts",
+    "site:build": "node ./node_modules/vite/bin/vite.js build -c vite.site.config.ts",
     "site:preview": "bunx --bun vite preview -c vite.site.config.ts --port 4173"
   },
   "devDependencies": {
